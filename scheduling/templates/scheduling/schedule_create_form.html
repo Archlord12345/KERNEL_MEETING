@@ -1,0 +1,64 @@
+{% extends "scheduling/base.html" %}
+
+{% block title %}Planifier un Cours{% endblock %}
+
+{% block content %}
+    <h2>Planifier un nouveau cours</h2>
+    <p>
+        Cet outil vous assiste en ne proposant que les salles disponibles et ayant une capacité suffisante.
+    </p>
+
+    <form method="post" id="schedule-form">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Enregistrer le cours</button>
+    </form>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const dateInput = document.getElementById('id_date');
+            const timeslotInput = document.getElementById('id_timeslot');
+            const classeInput = document.getElementById('id_classe');
+            const roomSelect = document.getElementById('id_room');
+
+            function fetchAvailableRooms() {
+                const date = dateInput.value;
+                const timeslot = timeslotInput.value;
+                const classe = classeInput.value;
+
+                // Ne rien faire si tous les champs ne sont pas remplis
+                if (!date || !timeslot || !classe) {
+                    roomSelect.innerHTML = '<option value="">--- Remplissez les champs ci-dessus ---</option>';
+                    return;
+                }
+
+                const url = `/api/get-available-rooms/?date=${date}&timeslot=${timeslot}&classe=${classe}`;
+
+                fetch(url)
+                    .then(response => response.json())
+                    .then(data => {
+                        roomSelect.innerHTML = ''; // Vider les options actuelles
+                        if (data.length > 0) {
+                            data.forEach(room => {
+                                const option = document.createElement('option');
+                                option.value = room.id;
+                                option.textContent = `${room.name} (Capacité: ${room.capacity})`;
+                                roomSelect.appendChild(option);
+                            });
+                        } else {
+                            roomSelect.innerHTML = '<option value="">--- Aucune salle disponible ---</option>';
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error fetching rooms:', error);
+                        roomSelect.innerHTML = '<option value="">--- Erreur de chargement ---</option>';
+                    });
+            }
+
+            // Ajouter les écouteurs d'événements
+            dateInput.addEventListener('change', fetchAvailableRooms);
+            timeslotInput.addEventListener('change', fetchAvailableRooms);
+            classeInput.addEventListener('change', fetchAvailableRooms);
+        });
+    </script>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "scheduling/base.html" %}
+
+{% block title %}Mes Préférences Horaires{% endblock %}
+
+{% block content %}
+    <h2>Mes Préférences Horaires</h2>
+    <p>Veuillez cocher les plages horaires durant lesquelles vous souhaitez dispenser des cours.</p>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Enregistrer mes préférences</button>
+    </form>
+{% endblock %}

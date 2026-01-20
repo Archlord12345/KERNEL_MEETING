@@ -1,0 +1,68 @@
+{% extends "scheduling/base.html" %}
+{% load scheduling_extras %}
+
+{% block title %}Emploi du Temps Public{% endblock %}
+
+{% block content %}
+    <h1>Consultation de l'Emploi du Temps</h1>
+
+    <div class="filters">
+        <h2>Filtres</h2>
+        <form method="get" action="">
+            <label for="classe">Classe :</label>
+            <select name="classe" id="classe" onchange="this.form.submit()">
+                <option value="">--- Sélectionnez une classe ---</option>
+                {% for c in classes %}
+                    <option value="{{ c.id }}" {% if c.id == selected_class_id %}selected{% endif %}>
+                        {{ c.name }} ({{ c.academic_year.year }})
+                    </option>
+                {% endfor %}
+            </select>
+            <noscript><button type="submit">Appliquer</button></noscript>
+        </form>
+    </div>
+
+    {% if selected_class_id %}
+        <h2>Emploi du temps pour la semaine du 15 Septembre 2025</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Plage Horaire</th>
+                    {% for day in days_of_week %}
+                        <th>{{ day }}</th>
+                    {% endfor %}
+                </tr>
+            </thead>
+            <tbody>
+                {% for slot, daily_events in schedule.items %}
+                    <tr>
+                        <td>{{ slot }}</td>
+                        {% for day in days_of_week %}
+                            <td>
+                                {% with event=daily_events|get_item:day %}
+                                    {% if event %}
+                                        <div class="event">
+                                            <div class="event-ue">{{ event.ue.code }}</div>
+                                            <div class="event-details">
+                                                {{ event.teacher.user.get_full_name }}<br>
+                                                Salle: {{ event.room.name }}
+                                            </div>
+                                        </div>
+                                    {% endif %}
+                                {% endwith %}
+                            </td>
+                        {% endfor %}
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>Veuillez sélectionner une classe pour afficher l'emploi du temps.</p>
+    {% endif %}
+{% endblock %}
+
+{% comment %}
+NOTE: Le template filter `get_item` n'existe pas par défaut dans Django.
+Je vais devoir le créer pour que le template fonctionne.
+C'est la prochaine étape.
+{% endcomment %}
