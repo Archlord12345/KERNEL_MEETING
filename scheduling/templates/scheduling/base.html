@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Gestion d'Emploi du Temps{% endblock %}</title>
+    <style>
+        body { font-family: sans-serif; margin: 0; display: flex; flex-direction: column; min-height: 100vh; }
+        header { background-color: #333; color: white; padding: 1em; }
+        nav { display: flex; justify-content: space-between; align-items: center; }
+        nav a { color: white; text-decoration: none; padding: 0.5em 1em; }
+        nav a:hover { background-color: #555; }
+        .nav-left, .nav-right { display: flex; align-items: center; }
+        main { flex: 1; padding: 2em; }
+        h1, h2 { color: #333; }
+        .filters { margin-bottom: 2em; padding: 1em; background-color: #f4f4f4; border: 1px solid #ddd; }
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid #ddd; padding: 0.8em; text-align: center; }
+        th { background-color: #f2f2f2; }
+        .event { background-color: #eaf4ff; border-radius: 4px; padding: 0.5em; }
+        .event-ue { font-weight: bold; }
+        .event-details { font-size: 0.9em; color: #555; }
+        form p { margin: 0.5em 0; }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="nav-left">
+                <a href="{% url 'scheduling:timetable' %}">Emploi du Temps Public</a>
+                {% if user.is_authenticated and user.teacher %}
+                    <a href="#">Mon Emploi du Temps</a>
+                    <a href="{% url 'scheduling:desiderata' %}">Mes Préférences</a>
+                {% endif %}
+                {% if user.is_staff %}
+                    <a href="{% url 'scheduling:schedule_create' %}">Planifier un Cours</a>
+                {% endif %}
+            </div>
+            <div class="nav-right">
+                {% if user.is_authenticated %}
+                    <span>Bonjour, {{ user.get_full_name|default:user.username }}</span>
+                    <a href="{% url 'scheduling:logout' %}">Déconnexion</a>
+                {% else %}
+                    <a href="{% url 'scheduling:login' %}">Connexion</a>
+                {% endif %}
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+</body>
+</html>
