@@ -1,0 +1,46 @@
+{% extends "employees/base.html" %}
+
+{% block title %}Tableau de bord - Gestion RH{% endblock %}
+
+{% block content %}
+    <h2>Tableau de bord</h2>
+
+    <div class="stat-grid">
+        <div class="stat-card">
+            <h3>Total Employés</h3>
+            <p>{{ total_employees }}</p>
+        </div>
+        {% for dept in departements %}
+        <div class="stat-card" style="border-left-color: #27ae60;">
+            <h3>{{ dept.nom }}</h3>
+            <p>{{ dept.num_employees }}</p>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="card" style="margin-top: 30px;">
+        <h3>Répartition par Département</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Département</th>
+                    <th>Code</th>
+                    <th>Nombre d'employés</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for dept in departements %}
+                <tr>
+                    <td>{{ dept.nom }}</td>
+                    <td>{{ dept.code }}</td>
+                    <td>{{ dept.num_employees }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="3">Aucun département trouvé.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}

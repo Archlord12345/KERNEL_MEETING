@@ -1,0 +1,38 @@
+{% extends "employees/base.html" %}
+
+{% block title %}Liste des employés - Gestion RH{% endblock %}
+
+{% block content %}
+    <h2>Liste des employés</h2>
+
+    <div class="card">
+        <table>
+            <thead>
+                <tr>
+                    <th>Nom</th>
+                    <th>Prénom</th>
+                    <th>Poste</th>
+                    <th>Département</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for emp in employees %}
+                <tr>
+                    <td>{{ emp.nom }}</td>
+                    <td>{{ emp.prenom }}</td>
+                    <td>{{ emp.poste.titre }}</td>
+                    <td>{{ emp.poste.departement.nom }}</td>
+                    <td>
+                        <a href="{% url 'employees:employee_detail' emp.pk %}" class="btn" style="padding: 5px 10px; font-size: 0.8rem;">Détails</a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="5">Aucun employé trouvé.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}
