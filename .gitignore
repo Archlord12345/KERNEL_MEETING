@@ -1,19 +1,20 @@
-# Logs
+# Django
 *.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
+*.pot
+*.pyc
+__pycache__/
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
+media/
+staticfiles/
 
-# Dependency directories
-node_modules/
-
-# Environment variables
+# Environment
 .env
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
+venv/
+ENV/
+env/
 
-# Build artifacts
-dist/
-build/
+# OS
+.DS_Store
+Thumbs.db

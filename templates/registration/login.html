@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connexion - Gestion RH</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f4f9; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .login-card { background: white; padding: 40px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); width: 100%; max-width: 400px; }
+        h2 { color: #2c3e50; text-align: center; margin-bottom: 20px; }
+        form div { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; color: #555; }
+        input[type="text"], input[type="password"] { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px; box-sizing: border-box; }
+        .btn { display: block; width: 100%; padding: 10px; background: #3498db; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 1rem; }
+        .btn:hover { background: #2980b9; }
+        .error { color: #e74c3c; margin-bottom: 15px; text-align: center; }
+    </style>
+</head>
+<body>
+    <div class="login-card">
+        <h2>Gestion RH - Connexion</h2>
+
+        {% if form.errors %}
+            <p class="error">Nom d'utilisateur ou mot de passe incorrect.</p>
+        {% endif %}
+
+        <form method="post">
+            {% csrf_token %}
+            <div>
+                <label for="id_username">Nom d'utilisateur :</label>
+                {{ form.username }}
+            </div>
+            <div>
+                <label for="id_password">Mot de passe :</label>
+                {{ form.password }}
+            </div>
+            <button type="submit" class="btn">Se connecter</button>
+        </form>
+    </div>
+</body>
+</html>

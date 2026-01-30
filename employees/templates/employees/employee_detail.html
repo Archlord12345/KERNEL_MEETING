@@ -1,0 +1,22 @@
+{% extends "employees/base.html" %}
+
+{% block title %}{{ employee.prenom }} {{ employee.nom }} - Gestion RH{% endblock %}
+
+{% block content %}
+    <h2>Détails de l'employé</h2>
+
+    <div class="card">
+        <h3>{{ employee.prenom }} {{ employee.nom }}</h3>
+        <hr>
+        <p><strong>Email :</strong> {{ employee.email }}</p>
+        <p><strong>Téléphone :</strong> {{ employee.telephone|default:"Non renseigné" }}</p>
+        <p><strong>Date d'embauche :</strong> {{ employee.date_embauche }}</p>
+        <p><strong>Poste :</strong> {{ employee.poste.titre }}</p>
+        <p><strong>Département :</strong> {{ employee.poste.departement.nom }}</p>
+        <p><strong>Salaire :</strong> {{ employee.salaire }} €</p>
+
+        <div style="margin-top: 20px;">
+            <a href="{% url 'employees:employee_list' %}" class="btn">Retour à la liste</a>
+        </div>
+    </div>
+{% endblock %}
